@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-tr="Tehlikeli Madde Taşımacılığı Eğitimleri — Selma Demir" data-en="Dangerous Goods Transport Training — Selma Demir">Tehlikeli Madde Taşımacılığı Eğitimleri — Selma Demir</title>
+<style>
+  :root {
+    --turuncu: #ff6b00;
+    --turuncu-koyu: #cc4b00;
+    --turuncu-acik: #ff8c00;
+    --sari: #ffcc00;
+    --siyah: #1a1a1a;
+    --gri: #555;
+    --acik-gri: #f4f5f7;
+    --yesil: #1e9e5a;
+    --kirmizi: #d9342b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: var(--siyah);
+    background: var(--acik-gri);
+    line-height: 1.6;
+  }
+  img { max-width: 100%; }
+
+  /* ---- Üst menü ---- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--siyah);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  .hazard-stripe {
+    height: 8px;
+    background: repeating-linear-gradient(45deg, var(--sari) 0 20px, var(--siyah) 20px 40px);
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .diamond {
+    width: 30px;
+    height: 30px;
+    background: var(--turuncu);
+    transform: rotate(45deg);
+    border: 2px solid #fff;
+    flex-shrink: 0;
+  }
+  .menu {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .menu a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+  }
+  .menu a:hover { color: #fff; background: var(--turuncu); }
+  #langBtn {
+    background: var(--turuncu);
+    color: #fff;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease;
+  }
+  #langBtn:hover { background: var(--turuncu-koyu); }
+
+  /* ---- Genel bölüm ---- */
+  section { padding: 64px 20px; }
+  .wrap { max-width: 1140px; margin: 0 auto; }
+  .section-title {
+    font-size: 30px;
+    color: var(--turuncu-koyu);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--gri);
+    max-width: 640px;
+    margin: 0 auto 40px;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    background: linear-gradient(135deg, var(--turuncu-acik), var(--turuncu));
+    color: #fff;
+    text-align: center;
+    padding: 90px 20px;
+  }
+  .hero .diamond-big {
+    width: 70px;
+    height: 70px;
+    background: var(--siyah);
+    transform: rotate(45deg);
+    border: 3px solid #fff;
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero .diamond-big span { transform: rotate(-45deg); font-size: 34px; }
+  .hero h1 { font-size: 40px; margin-bottom: 14px; line-height: 1.2; }
+  .hero p { font-size: 19px; max-width: 660px; margin: 0 auto 30px; opacity: 0.95; }
+  .cta {
+    display: inline-block;
+    background: var(--siyah);
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 34px;
+    border-radius: 999px;
+    font-weight: 700;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .cta:hover { background: #000; transform: translateY(-2px); }
+
+  /* ---- Kartlar ---- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    border-top: 4px solid var(--turuncu);
+  }
+  .card .date { font-size: 13px; color: var(--turuncu); font-weight: 700; letter-spacing: 0.5px; }
+  .card h3 { margin: 6px 0 10px; font-size: 19px; }
+  .card p { color: var(--gri); font-size: 15px; }
+
+  /* ---- İyi / Kötü yükleme ---- */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .compare .panel {
+    background: #fff;
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+  }
+  .panel.good { border-top: 5px solid var(--yesil); }
+  .panel.bad { border-top: 5px solid var(--kirmizi); }
+  .panel h3 { font-size: 21px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .panel.good h3 { color: var(--yesil); }
+  .panel.bad h3 { color: var(--kirmizi); }
+  .panel ul { list-style: none; }
+  .panel li { padding: 8px 0 8px 28px; position: relative; color: var(--gri); border-bottom: 1px solid #eee; }
+  .panel li:last-child { border-bottom: none; }
+  .panel.good li::before { content: "✓"; color: var(--yesil); position: absolute; left: 4px; font-weight: 700; }
+  .panel.bad li::before { content: "✕"; color: var(--kirmizi); position: absolute; left: 4px; font-weight: 700; }
+
+  /* ---- Videolar ---- */
+  .video-group-title {
+    font-size: 20px;
+    margin: 24px 0 16px;
+    color: var(--siyah);
+    border-left: 5px solid var(--turuncu);
+    padding-left: 12px;
+  }
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+  }
+  .video-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+  }
+  .video-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-poster {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    background: repeating-linear-gradient(45deg, #222 0 14px, #2a2a2a 14px 28px);
+    color: #fff;
+    text-align: center;
+    padding: 14px;
+  }
+  .video-poster .play {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--turuncu);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .video-poster:hover .play { transform: scale(1.1); background: var(--turuncu-koyu); }
+  .video-poster small { opacity: 0.75; font-size: 12px; }
+  .video-card .caption { padding: 14px 18px; font-weight: 600; font-size: 15px; }
+  .video-note {
+    background: #fff8ec;
+    border: 1px dashed var(--turuncu);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    color: var(--turuncu-koyu);
+    font-size: 14px;
+  }
+
+  /* ---- Eğitimler (tab) ---- */
+  .tabs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: #fff;
+    border: 2px solid var(--turuncu);
+    color: var(--turuncu-koyu);
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--turuncu); color: #fff; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .egitim-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .egitim-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    border-left: 5px solid var(--turuncu);
+  }
+  .egitim-box h4 { color: var(--turuncu-koyu); font-size: 18px; margin-bottom: 10px; }
+  .egitim-box p { color: var(--gri); font-size: 15px; }
+
+  /* ---- Yönetmelik ---- */
+  .reg-list { display: grid; gap: 14px; }
+  .reg-item {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .reg-item h4 { font-size: 17px; margin-bottom: 4px; }
+  .reg-item p { color: var(--gri); font-size: 14px; }
+  .reg-item a {
+    background: var(--turuncu);
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .reg-item a:hover { background: var(--turuncu-koyu); }
+
+  /* ---- Footer ---- */
+  footer {
+    background: var(--siyah);
+    color: #ccc;
+    text-align: center;
+    padding: 40px 20px 30px;
+  }
+  footer h3 { color: #fff; margin-bottom: 10px; }
+  .avatar {
+    position: relative;
+    width: 230px;
+    max-width: 80%;
+    aspect-ratio: 3 / 4;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 4px solid var(--turuncu);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    background: var(--turuncu-koyu);
+  }
+  .avatar img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .avatar-initials {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 3px;
+  }
+  footer p { font-size: 14px; margin: 4px 0; }
+  footer .copyright { margin-top: 18px; font-size: 13px; color: #888; }
+
+  /* ---- Duyarlı ---- */
+  @media (max-width: 720px) {
+    .compare, .egitim-cols { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+    .section-title { font-size: 24px; }
+    nav { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== ÜST MENÜ ===== -->
+<header>
+  <nav>
+    <div class="logo">
+      <div class="diamond"></div>
+      <span>Selma Demir</span>
+    </div>
+    <div class="menu">
+      <a href="#anasayfa" data-tr="Anasayfa" data-en="Home">Anasayfa</a>
+      <a href="#haberler" data-tr="Haberler" data-en="News">Haberler</a>
+      <a href="#yukleme" data-tr="Yükleme Örnekleri" data-en="Loading Examples">Yükleme Örnekleri</a>
+      <a href="#videolar" data-tr="Videolar" data-en="Videos">Videolar</a>
+      <a href="#egitimler" data-tr="Eğitimler" data-en="Trainings">Eğitimler</a>
+      <a href="#yonetmelik" data-tr="Yönetmelik" data-en="Regulations">Yönetmelik</a>
+      <a href="#iletisim" data-tr="İletişim" data-en="Contact">İletişim</a>
+      <button id="langBtn">EN</button>
+    </div>
+  </nav>
+  <div class="hazard-stripe"></div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="anasayfa" class="hero">
+  <div class="diamond-big"><span>☢</span></div>
+  <h1 data-tr="Tehlikeli Madde Taşımacılığı Eğitimleri" data-en="Dangerous Goods Transport Training">Tehlikeli Madde Taşımacılığı Eğitimleri</h1>
+  <p data-tr="ADR (Karayolu), IMDG Kod (Denizyolu) ve RID (Demiryolu) kapsamında temel ve göreve özgü eğitimler. Güvenli taşımacılık için doğru bilgi, doğru uygulama." data-en="Basic and function-specific training under ADR (Road), IMDG Code (Sea) and RID (Rail). Right knowledge, right practice for safe transport.">ADR (Karayolu), IMDG Kod (Denizyolu) ve RID (Demiryolu) kapsamında temel ve göreve özgü eğitimler. Güvenli taşımacılık için doğru bilgi, doğru uygulama.</p>
+  <a href="#egitimler" class="cta" data-tr="Eğitimlere Göz At" data-en="Explore Trainings">Eğitimlere Göz At</a>
+</section>
+
+<!-- ===== HABERLER ===== -->
+<section id="haberler">
+  <div class="wrap">
+    <h2 class="section-title" data-tr="Dünyadan Kısa Haberler" data-en="Short News from Around the World">Dünyadan Kısa Haberler</h2>
+    <p class="section-sub" data-tr="Tehlikeli madde taşımacılığı alanında güncel gelişmeler ve dikkat çeken olaylar." data-en="Current developments and notable events in dangerous goods transport.">Tehlikeli madde taşımacılığı alanında güncel gelişmeler ve dikkat çeken olaylar.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="date" data-tr="12 TEMMUZ 2026" data-en="12 JULY 2026">12 TEMMUZ 2026</div>
+        <h3 data-tr="ADR 2025 değişiklikleri yürürlükte" data-en="ADR 2025 amendments in force">ADR 2025 değişiklikleri yürürlükte</h3>
+        <p data-tr="Yeni ADR düzenlemesiyle bazı UN numaralarının etiketleme ve ambalajlama kuralları güncellendi. Taşıyıcıların geçiş dönemine dikkat etmesi gerekiyor." data-en="With the new ADR revision, labelling and packaging rules for certain UN numbers were updated. Carriers should note the transition period.">Yeni ADR düzenlemesiyle bazı UN numaralarının etiketleme ve ambalajlama kuralları güncellendi. Taşıyıcıların geçiş dönemine dikkat etmesi gerekiyor.</p>
+      </div>
+      <div class="card">
+        <div class="date" data-tr="5 TEMMUZ 2026" data-en="5 JULY 2026">5 TEMMUZ 2026</div>
+        <h3 data-tr="Limanda yanlış ayrıştırma kaynaklı olay" data-en="Incident from wrong segregation at port">Limanda yanlış ayrıştırma kaynaklı olay</h3>
+        <p data-tr="Bir konteyner limanında birbiriyle uyumsuz sınıf 5.1 ve sınıf 8 maddelerin yan yana istiflenmesi, IMDG Kod ayrıştırma tablosunun önemini bir kez daha hatırlattı." data-en="Stowing incompatible class 5.1 and class 8 substances side by side at a container port again highlighted the importance of the IMDG Code segregation table.">Bir konteyner limanında birbiriyle uyumsuz sınıf 5.1 ve sınıf 8 maddelerin yan yana istiflenmesi, IMDG Kod ayrıştırma tablosunun önemini bir kez daha hatırlattı.</p>
+      </div>
+      <div class="card">
+        <div class="date" data-tr="28 HAZİRAN 2026" data-en="28 JUNE 2026">28 HAZİRAN 2026</div>
+        <h3 data-tr="RID demiryolu denetimleri sıklaştı" data-en="RID rail inspections intensified">RID demiryolu denetimleri sıklaştı</h3>
+        <p data-tr="Avrupa genelinde demiryolu ile tehlikeli madde taşımalarında tank vagon etiketleme ve belge denetimleri artırıldı. Eksik turuncu plaka en sık rastlanan bulgu." data-en="Across Europe, tank-wagon labelling and document checks for rail transport of dangerous goods increased. Missing orange plates are the most common finding.">Avrupa genelinde demiryolu ile tehlikeli madde taşımalarında tank vagon etiketleme ve belge denetimleri artırıldı. Eksik turuncu plaka en sık rastlanan bulgu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== YÜKLEME ÖRNEKLERİ ===== -->
+<section id="yukleme" style="background:#fff;">
+  <div class="wrap">
+    <h2 class="section-title" data-tr="İyi & Kötü Yükleme Örnekleri" data-en="Good & Bad Loading Examples">İyi & Kötü Yükleme Örnekleri</h2>
+    <p class="section-sub" data-tr="Doğru ve hatalı yükleme uygulamaları arasındaki fark, güvenlik ile kaza arasındaki farktır." data-en="The difference between correct and incorrect loading is the difference between safety and an accident.">Doğru ve hatalı yükleme uygulamaları arasındaki fark, güvenlik ile kaza arasındaki farktır.</p>
+    <div class="compare">
+      <div class="panel good">
+        <h3><span>✅</span> <span data-tr="Doğru Yükleme" data-en="Correct Loading">Doğru Yükleme</span></h3>
+        <ul>
+          <li data-tr="Uyumsuz maddeler ayrıştırma tablosuna göre ayrı istiflenir." data-en="Incompatible substances are segregated per the segregation table.">Uyumsuz maddeler ayrıştırma tablosuna göre ayrı istiflenir.</li>
+          <li data-tr="Yükler kaymayı önleyecek şekilde sabitlenir ve emniyete alınır." data-en="Loads are secured and lashed to prevent shifting.">Yükler kaymayı önleyecek şekilde sabitlenir ve emniyete alınır.</li>
+          <li data-tr="Tehlike etiketleri ve turuncu plakalar görünür ve doğru." data-en="Hazard labels and orange plates are visible and correct.">Tehlike etiketleri ve turuncu plakalar görünür ve doğru.</li>
+          <li data-tr="Taşıma evrakı ve yazılı talimatlar araçta hazır bulundurulur." data-en="Transport document and instructions in writing are kept in the vehicle.">Taşıma evrakı ve yazılı talimatlar araçta hazır bulundurulur.</li>
+          <li data-tr="Ambalaj bütünlüğü kontrol edilir, hasarlı kap yüklenmez." data-en="Package integrity is checked; damaged packagings are not loaded.">Ambalaj bütünlüğü kontrol edilir, hasarlı kap yüklenmez.</li>
+        </ul>
+      </div>
+      <div class="panel bad">
+        <h3><span>⛔</span> <span data-tr="Hatalı Yükleme" data-en="Incorrect Loading">Hatalı Yükleme</span></h3>
+        <ul>
+          <li data-tr="Oksitleyici ve yanıcı maddeler yan yana istiflenir." data-en="Oxidizers and flammables are stowed side by side.">Oksitleyici ve yanıcı maddeler yan yana istiflenir.</li>
+          <li data-tr="Yük sabitlenmez; frenlemede kayar ve devrilir." data-en="Load is not secured; it shifts and topples under braking.">Yük sabitlenmez; frenlemede kayar ve devrilir.</li>
+          <li data-tr="Etiketler eksik, yırtık veya yanlış sınıfı gösterir." data-en="Labels are missing, torn or show the wrong class.">Etiketler eksik, yırtık veya yanlış sınıfı gösterir.</li>
+          <li data-tr="Turuncu plaka takılmaz veya UN numarası hatalıdır." data-en="Orange plate is not fitted or the UN number is wrong.">Turuncu plaka takılmaz veya UN numarası hatalıdır.</li>
+          <li data-tr="Sızdıran veya ezilmiş ambalaj araca yüklenir." data-en="Leaking or crushed packaging is loaded onto the vehicle.">Sızdıran veya ezilmiş ambalaj araca yüklenir.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VİDEOLAR ===== -->
+<section id="videolar">
+  <div class="wrap">
+    <h2 class="section-title" data-tr="Videolar & Sunumlar" data-en="Videos & Presentations">Videolar & Sunumlar</h2>
+    <p class="section-sub" data-tr="Patlama ve kaza örnekleri ile eğitim videoları. (Aşağıdaki alanlara kendi YouTube videolarınızı ekleyebilirsiniz.)" data-en="Explosion and accident cases plus training videos. (You can add your own YouTube videos to the slots below.)">Patlama ve kaza örnekleri ile eğitim videoları. (Aşağıdaki alanlara kendi YouTube videolarınızı ekleyebilirsiniz.)</p>
+
+    <div class="video-note" data-tr="ℹ️ Not: Aşağıdaki videolar YouTube'da yayınlanmış gerçek örneklerdir. Kutuya tıklayınca video oynar. Başka bir video için ilgili kutunun data-yt değerini değiştirmeniz yeterli." data-en="ℹ️ Note: The videos below are real examples published on YouTube. Click a box to play. To swap a video, just change that box's data-yt value.">ℹ️ Not: Aşağıdaki videolar YouTube'da yayınlanmış gerçek örneklerdir. Kutuya tıklayınca video oynar. Başka bir video için ilgili kutunun data-yt değerini değiştirmeniz yeterli.</div>
+
+    <h3 class="video-group-title" data-tr="🔥 Patlama & Kaza Videoları" data-en="🔥 Explosion & Accident Videos">🔥 Patlama & Kaza Videoları</h3>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-frame" data-yt="TOkueo2yX5k">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="Türkiye" data-en="Türkiye">Türkiye</small></div>
+        </div>
+        <div class="caption" data-tr="Independenta tanker faciası (İstanbul Boğazı, 1979)" data-en="Independenta tanker disaster (Bosphorus, 1979)">Independenta tanker faciası (İstanbul Boğazı, 1979)</div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame" data-yt="7BE6Lg5wjoo">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="Türkiye" data-en="Türkiye">Türkiye</small></div>
+        </div>
+        <div class="caption" data-tr="Gaziantep'te tanker patlaması (haber)" data-en="Tanker explosion in Gaziantep (news)">Gaziantep'te tanker patlaması (haber)</div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame" data-yt="BBOeHaL3DO0">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="Dünya" data-en="World">Dünya</small></div>
+        </div>
+        <div class="caption" data-tr="Yakıt tankeri patladı — dev ateş topu" data-en="Fuel tanker explodes into a fireball">Yakıt tankeri patladı — dev ateş topu</div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame" data-yt="ARmaeh1b8HE">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="Demiryolu (RID)" data-en="Rail (RID)">Demiryolu (RID)</small></div>
+        </div>
+        <div class="caption" data-tr="Yük treni raydan çıktı — tehlikeli madde alarmı (Philadelphia)" data-en="Freight train derailment — hazmat scare (Philadelphia)">Yük treni raydan çıktı — tehlikeli madde alarmı (Philadelphia)</div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame" data-yt="uToatvzr1Jc">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="Demiryolu (RID)" data-en="Rail (RID)">Demiryolu (RID)</small></div>
+        </div>
+        <div class="caption" data-tr="Tren kazası ve tank vagon yangını/patlaması" data-en="Train derailment and tank-car fire/explosion">Tren kazası ve tank vagon yangını/patlaması</div>
+      </div>
+    </div>
+
+    <h3 class="video-group-title" data-tr="🎓 ADR & Genel Eğitim Videoları" data-en="🎓 ADR & General Training Videos">🎓 ADR & Genel Eğitim Videoları</h3>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-frame" data-yt="WQngGjL1Hes">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="Türkçe" data-en="Turkish">Türkçe</small></div>
+        </div>
+        <div class="caption" data-tr="ADR Karayolu Tehlikeli Madde Taşımacılığı" data-en="ADR Road Transport of Dangerous Goods">ADR Karayolu Tehlikeli Madde Taşımacılığı</div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame" data-yt="AAM1yPFBmxo">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="Türkçe" data-en="Turkish">Türkçe</small></div>
+        </div>
+        <div class="caption" data-tr="Tehlikeli Maddelerin Karayoluyla Taşınması (ADR) Eğitimi" data-en="Road Transport of Dangerous Goods (ADR) Training">Tehlikeli Maddelerin Karayoluyla Taşınması (ADR) Eğitimi</div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame" data-yt="e9r-Zrqc2d8">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="Türkçe" data-en="Turkish">Türkçe</small></div>
+        </div>
+        <div class="caption" data-tr="Tehlikeli Madde Lojistiği ve İş Güvenliği" data-en="Dangerous Goods Logistics and Occupational Safety">Tehlikeli Madde Lojistiği ve İş Güvenliği</div>
+      </div>
+    </div>
+
+    <h3 class="video-group-title" data-tr="🚢 IMDG Kod — Denizyolu Eğitimleri" data-en="🚢 IMDG Code — Sea Transport Training">🚢 IMDG Kod — Denizyolu Eğitimleri</h3>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-frame" data-yt="lpDOdMMna2A">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="İngilizce" data-en="English">İngilizce</small></div>
+        </div>
+        <div class="caption" data-tr="IMDG Kod nedir? — genel tanıtım" data-en="What is the IMDG Code? — overview">IMDG Kod nedir? — genel tanıtım</div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame" data-yt="0bf-cfAL4z4">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="İngilizce" data-en="English">İngilizce</small></div>
+        </div>
+        <div class="caption" data-tr="IMDG Kod ile deniz yoluyla tehlikeli madde gönderimi" data-en="Shipping dangerous goods by sea with the IMDG Code">IMDG Kod ile deniz yoluyla tehlikeli madde gönderimi</div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame" data-yt="Cd626CT8Yqo">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="İngilizce" data-en="English">İngilizce</small></div>
+        </div>
+        <div class="caption" data-tr="IMDG Kod 1.3 — gönderici eğitim gereklilikleri" data-en="IMDG Code 1.3 — shipper training requirements">IMDG Kod 1.3 — gönderici eğitim gereklilikleri</div>
+      </div>
+    </div>
+
+    <h3 class="video-group-title" data-tr="🚆 TCDD — Demiryolu Taşımacılığı (Türkiye)" data-en="🚆 TCDD — Rail Transport (Türkiye)">🚆 TCDD — Demiryolu Taşımacılığı (Türkiye)</h3>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-frame" data-yt="4YxmV0wG4CE">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="TCDD — Türkiye" data-en="TCDD — Türkiye">TCDD — Türkiye</small></div>
+        </div>
+        <div class="caption" data-tr="TCDD Taşımacılık — Lojistik Dairesi tanıtım filmi (yük taşımacılığı)" data-en="TCDD Taşımacılık — Logistics Directorate film (freight transport)">TCDD Taşımacılık — Lojistik Dairesi tanıtım filmi (yük taşımacılığı)</div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame" data-yt="6N-ZSYS3eXo">
+          <div class="video-poster"><div class="play">▶</div><span data-tr="Videoyu Oynat" data-en="Play Video">Videoyu Oynat</span><small data-tr="TCDD — Türkiye" data-en="TCDD — Türkiye">TCDD — Türkiye</small></div>
+        </div>
+        <div class="caption" data-tr="TCDD Taşımacılık A.Ş. — kurumsal tanıtım filmi" data-en="TCDD Taşımacılık — corporate introduction film">TCDD Taşımacılık A.Ş. — kurumsal tanıtım filmi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EĞİTİMLER ===== -->
+<section id="egitimler" style="background:#fff;">
+  <div class="wrap">
+    <h2 class="section-title" data-tr="Eğitimler" data-en="Trainings">Eğitimler</h2>
+    <p class="section-sub" data-tr="Her taşıma modu için temel ve göreve özgü eğitim programları." data-en="Basic and function-specific training programs for each transport mode.">Her taşıma modu için temel ve göreve özgü eğitim programları.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="adr" data-tr="ADR — Karayolu" data-en="ADR — Road">ADR — Karayolu</button>
+      <button class="tab-btn" data-tab="imdg" data-tr="IMDG Kod — Denizyolu" data-en="IMDG Code — Sea">IMDG Kod — Denizyolu</button>
+      <button class="tab-btn" data-tab="rid" data-tr="RID — Demiryolu" data-en="RID — Rail">RID — Demiryolu</button>
+    </div>
+
+    <div class="tab-panel active" id="adr">
+      <div class="egitim-cols">
+        <div class="egitim-box">
+          <h4 data-tr="Temel Eğitim" data-en="Basic Training">Temel Eğitim</h4>
+          <p data-tr="ADR'nin genel kuralları, tehlike sınıfları, etiketleme, belgelendirme ve tarafların yükümlülükleri. Tehlikeli madde ile çalışan tüm personel için giriş seviyesi." data-en="General ADR rules, hazard classes, labelling, documentation and duties of parties. Entry level for all staff working with dangerous goods.">ADR'nin genel kuralları, tehlike sınıfları, etiketleme, belgelendirme ve tarafların yükümlülükleri. Tehlikeli madde ile çalışan tüm personel için giriş seviyesi.</p>
+        </div>
+        <div class="egitim-box">
+          <h4 data-tr="Göreve Özgü Eğitim" data-en="Function-Specific Training">Göreve Özgü Eğitim</h4>
+          <p data-tr="Yükleyici, paketleyici, dolduran, sürücü ve boşaltan gibi belirli görevlere yönelik detaylı uygulama eğitimi. Turuncu plaka, tünel kısıtlamaları ve araç donanımı dahil." data-en="Detailed practical training for specific roles such as loader, packer, filler, driver and unloader. Includes orange plates, tunnel restrictions and vehicle equipment.">Yükleyici, paketleyici, dolduran, sürücü ve boşaltan gibi belirli görevlere yönelik detaylı uygulama eğitimi. Turuncu plaka, tünel kısıtlamaları ve araç donanımı dahil.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="imdg">
+      <div class="egitim-cols">
+        <div class="egitim-box">
+          <h4 data-tr="Temel Eğitim" data-en="Basic Training">Temel Eğitim</h4>
+          <p data-tr="IMDG Kod yapısı, deniz kirletici kavramı, ambalaj grupları ve konteyner istifleme prensipleri. Deniz yoluyla taşımacılığa giriş." data-en="IMDG Code structure, marine pollutant concept, packing groups and container stowage principles. Introduction to sea transport.">IMDG Kod yapısı, deniz kirletici kavramı, ambalaj grupları ve konteyner istifleme prensipleri. Deniz yoluyla taşımacılığa giriş.</p>
+        </div>
+        <div class="egitim-box">
+          <h4 data-tr="Göreve Özgü Eğitim" data-en="Function-Specific Training">Göreve Özgü Eğitim</h4>
+          <p data-tr="CTU paketleme, ayrıştırma tablosu uygulaması, Konteyner Paketleme Sertifikası (CPC) ve liman operasyonlarına yönelik ileri düzey eğitim." data-en="Advanced training on CTU packing, segregation table application, Container Packing Certificate (CPC) and port operations.">CTU paketleme, ayrıştırma tablosu uygulaması, Konteyner Paketleme Sertifikası (CPC) ve liman operasyonlarına yönelik ileri düzey eğitim.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="rid">
+      <div class="egitim-cols">
+        <div class="egitim-box">
+          <h4 data-tr="Temel Eğitim" data-en="Basic Training">Temel Eğitim</h4>
+          <p data-tr="RID genel hükümleri, vagon tipleri, tehlike sınıfları ve demiryoluna özgü belgelendirme. Demiryolu taşımacılığına giriş seviyesi." data-en="RID general provisions, wagon types, hazard classes and rail-specific documentation. Entry level for rail transport.">RID genel hükümleri, vagon tipleri, tehlike sınıfları ve demiryoluna özgü belgelendirme. Demiryolu taşımacılığına giriş seviyesi.</p>
+        </div>
+        <div class="egitim-box">
+          <h4 data-tr="Göreve Özgü Eğitim" data-en="Function-Specific Training">Göreve Özgü Eğitim</h4>
+          <p data-tr="Tank vagon doldurma/boşaltma, manevra güvenliği, turuncu plakalama ve tren teşkil kurallarına yönelik uygulamalı eğitim." data-en="Practical training on tank-wagon filling/discharge, shunting safety, orange plating and train formation rules.">Tank vagon doldurma/boşaltma, manevra güvenliği, turuncu plakalama ve tren teşkil kurallarına yönelik uygulamalı eğitim.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== YÖNETMELİK & KANUNLAR ===== -->
+<section id="yonetmelik">
+  <div class="wrap">
+    <h2 class="section-title" data-tr="Yönetmelik & Kanunlar" data-en="Regulations & Laws">Yönetmelik & Kanunlar</h2>
+    <p class="section-sub" data-tr="Temel uluslararası ve ulusal mevzuat kaynakları. Bağlantılar resmi kurumların sayfalarına gider." data-en="Key international and national legislation sources. Links go to official institutions' pages.">Temel uluslararası ve ulusal mevzuat kaynakları. Bağlantılar resmi kurumların sayfalarına gider.</p>
+    <div class="reg-list">
+      <div class="reg-item">
+        <div>
+          <h4 data-tr="ADR — Tehlikeli Malların Karayolu ile Uluslararası Taşınması Anlaşması" data-en="ADR — European Agreement on Road Transport of Dangerous Goods">ADR — Tehlikeli Malların Karayolu ile Uluslararası Taşınması Anlaşması</h4>
+          <p data-tr="UNECE tarafından yayımlanan karayolu taşımacılığı düzenlemesi." data-en="Road transport regulation published by UNECE.">UNECE tarafından yayımlanan karayolu taşımacılığı düzenlemesi.</p>
+        </div>
+        <a href="https://unece.org/about-adr" target="_blank" rel="noopener noreferrer" data-tr="Kaynak" data-en="Source">Kaynak</a>
+      </div>
+      <div class="reg-item">
+        <div>
+          <h4 data-tr="IMDG Kod — Uluslararası Denizcilik Tehlikeli Yükler Kodu" data-en="IMDG Code — International Maritime Dangerous Goods Code">IMDG Kod — Uluslararası Denizcilik Tehlikeli Yükler Kodu</h4>
+          <p data-tr="IMO tarafından yayımlanan deniz yolu taşımacılığı kodu." data-en="Sea transport code published by IMO.">IMO tarafından yayımlanan deniz yolu taşımacılığı kodu.</p>
+        </div>
+        <a href="https://www.imo.org/en/OurWork/Safety/Pages/DangerousGoods-default.aspx" target="_blank" rel="noopener noreferrer" data-tr="Kaynak" data-en="Source">Kaynak</a>
+      </div>
+      <div class="reg-item">
+        <div>
+          <h4 data-tr="RID — Tehlikeli Malların Demiryolu ile Taşınmasına İlişkin Yönetmelik" data-en="RID — Regulations on Rail Transport of Dangerous Goods">RID — Tehlikeli Malların Demiryolu ile Taşınmasına İlişkin Yönetmelik</h4>
+          <p data-tr="OTIF tarafından yayımlanan demiryolu taşımacılığı düzenlemesi." data-en="Rail transport regulation published by OTIF.">OTIF tarafından yayımlanan demiryolu taşımacılığı düzenlemesi.</p>
+        </div>
+        <a href="https://otif.org/en/?page_id=1105" target="_blank" rel="noopener noreferrer" data-tr="Kaynak" data-en="Source">Kaynak</a>
+      </div>
+      <div class="reg-item">
+        <div>
+          <h4 data-tr="Ulusal Mevzuat — Ulaştırma ve Altyapı Bakanlığı" data-en="National Legislation — Ministry of Transport (Türkiye)">Ulusal Mevzuat — Ulaştırma ve Altyapı Bakanlığı</h4>
+          <p data-tr="Türkiye'nin tehlikeli madde taşımacılığı yönetmelikleri ve düzenlemeleri." data-en="Türkiye's dangerous goods transport regulations.">Türkiye'nin tehlikeli madde taşımacılığı yönetmelikleri ve düzenlemeleri.</p>
+        </div>
+        <a href="https://www.uab.gov.tr" target="_blank" rel="noopener noreferrer" data-tr="Kaynak" data-en="Source">Kaynak</a>
+      </div>
+      <div class="reg-item">
+        <div>
+          <h4 data-tr="TCDD Taşımacılık — Demiryolu Yük & Tehlikeli Madde" data-en="TCDD Taşımacılık — Rail Freight & Dangerous Goods">TCDD Taşımacılık — Demiryolu Yük & Tehlikeli Madde</h4>
+          <p data-tr="Türkiye Cumhuriyeti Devlet Demiryolları'nın demiryolu taşımacılığı ve genel emirleri." data-en="Turkish State Railways rail transport information and general orders.">Türkiye Cumhuriyeti Devlet Demiryolları'nın demiryolu taşımacılığı ve genel emirleri.</p>
+        </div>
+        <a href="https://www.tcddtasimacilik.gov.tr" target="_blank" rel="noopener noreferrer" data-tr="Kaynak" data-en="Source">Kaynak</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER / İLETİŞİM ===== -->
+<footer id="iletisim">
+  <div class="avatar">
+    <span class="avatar-initials">SD</span>
+    <img src="foto.jpg" alt="Selma Demir" onerror="this.style.display='none';">
+  </div>
+  <h3 data-tr="İletişim" data-en="Contact">İletişim</h3>
+  <p><strong>Selma Demir</strong> — <span data-tr="Tehlikeli Madde Taşımacılığı Eğitmeni" data-en="Dangerous Goods Transport Trainer">Tehlikeli Madde Taşımacılığı Eğitmeni</span></p>
+  <p><span data-tr="E-posta" data-en="Email">E-posta</span>: <a href="mailto:selmademiradr@gmail.com" style="color:var(--turuncu-acik); text-decoration:none;">selmademiradr@gmail.com</a></p>
+  <p><span data-tr="Telefon" data-en="Phone">Telefon</span>: <a href="tel:+905322567848" style="color:var(--turuncu-acik); text-decoration:none;">0532 256 78 48</a></p>
+  <p><span data-tr="Konum" data-en="Location">Konum</span>: <span data-tr="Türkiye" data-en="Türkiye">Türkiye</span></p>
+  <p class="copyright" data-tr="© 2026 Selma Demir — Tüm hakları saklıdır." data-en="© 2026 Selma Demir — All rights reserved.">© 2026 Selma Demir — Tüm hakları saklıdır.</p>
+</footer>
+
+<script>
+  let dil = 'tr';
+  const langBtn = document.getElementById('langBtn');
+
+  langBtn.addEventListener('click', () => {
+    dil = dil === 'tr' ? 'en' : 'tr';
+    document.documentElement.lang = dil;
+    langBtn.textContent = dil === 'tr' ? 'EN' : 'TR';
+    document.querySelectorAll('[data-tr]').forEach(el => {
+      el.textContent = el.getAttribute(`data-${dil}`);
+    });
+  });
+
+  // Video posterleri — tıklayınca iframe yükle
+  document.querySelectorAll('.video-frame').forEach(frame => {
+    const poster = frame.querySelector('.video-poster');
+    poster.addEventListener('click', () => {
+      const id = (frame.dataset.yt || '').trim();
+      if (!id) {
+        const uyari = dil === 'tr'
+          ? 'Bu videoya henüz bir YouTube kimliği (data-yt) atanmadı.'
+          : 'No YouTube ID (data-yt) has been set for this video yet.';
+        alert(uyari);
+        return;
+      }
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+      iframe.title = 'YouTube video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      frame.innerHTML = '';
+      frame.appendChild(iframe);
+    });
+  });
+
+  // Eğitim sekmeleri
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabPanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
